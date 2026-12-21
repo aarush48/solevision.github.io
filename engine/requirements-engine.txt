@@ -1,0 +1,16 @@
+# SoleVision AI reconstruction engine dependencies (TripoSR)
+# torch / torchvision are installed separately by setup.sh (CPU build on Linux, Metal/MPS build on macOS)
+numpy<2
+omegaconf==2.3.0
+Pillow>=10.1.0
+einops==0.7.0
+transformers==4.35.0
+trimesh>=4.0.5
+rembg==2.0.57
+onnxruntime>=1.17
+xatlas==0.0.9
+fast-simplification>=0.1.7
+PyMCubes==0.1.6
+ninja
+setuptools<75
+wheel

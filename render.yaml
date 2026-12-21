@@ -1,0 +1,21 @@
+# Render Blueprint — deploy SoleVision AI from GitHub in one click.
+# Keep the instance at 4 GB RAM or more: TripoSR needs about 2.5-3.5 GB.
+services:
+  - type: web
+    name: solevision-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/public-info
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: SOLEVISION_SECURE_COOKIES
+        value: "1"
+      - key: SOLEVISION_DATA_DIR
+        value: /app/data
+    disk:
+      name: solevision-data
+      mountPath: /app/data
+      sizeGB: 10

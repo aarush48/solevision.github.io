@@ -1,0 +1,46 @@
+{
+  "name": "solevision-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SoleVision AI - photo to interactive 3D shoe sole models for a footwear sole factory",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"node server/src/index.js\" \"vite --config client/vite.config.ts\"",
+    "dev:server": "node server/src/index.js",
+    "dev:client": "vite --config client/vite.config.ts",
+    "build": "vite build --config client/vite.config.ts",
+    "typecheck": "tsc -p client/tsconfig.json --noEmit",
+    "start": "NODE_ENV=production node server/src/index.js",
+    "tunnel": "bash scripts/tunnel.sh",
+    "engine:setup": "bash engine/setup.sh",
+    "engine:check": "node server/src/engine-check.js",
+    "test": "node server/test/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "sharp": "^0.33.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}
