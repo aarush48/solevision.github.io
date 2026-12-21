@@ -1,4 +1,5 @@
-# SoleVision AI — one-image deployment (works on Render, Railway, Fly.io, any Docker host).
+
+# SoleVision AI - one-image deployment (works on Render, Railway, Fly.io, any Docker host).
 # It installs Node, the web app, and the real 3D engine (PyTorch CPU + TripoSR) at build time.
 FROM python:3.12-slim-bookworm
 
@@ -9,11 +10,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      curl git ca-certificates xz-utils libgomp1 libgl1 libglib2.0-0 \
+    build-essential curl git ca-certificates xz-utils libgomp1 libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 # Node.js 20
-RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+RUN curl -fsSL https://nodesource.com | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
 
